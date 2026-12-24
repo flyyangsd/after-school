@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>花园镇 · 空间踏勘</title>
+    <script type="module" crossorigin src="./assets/town-B4x4_nik.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/town-D7k0BFpx.css">
+  <style>#ui #credit a{pointer-events:auto;color:inherit;text-underline-offset:2px}</style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="ui">
+      <header>
+        <div class="stamp">花</div>
+        <div><b>花园镇</b><small>孝昌 · 1∶1 踏勘</small></div>
+        <span class="rule"></span>
+        <div id="place">一中南门</div>
+      </header>
+      <div id="toolbar">
+        <div class="seg" id="years">
+          <button data-y="2004">2004</button><button data-y="2016">2016</button>
+        </div>
+        <div class="seg" id="skies">
+          <button data-w="sun" class="active">晴天</button><button data-w="rain">暴雨</button
+          ><button data-w="snow">暴雪</button>
+        </div>
+        <button id="meter">性能</button>
+      </div>
+      <section id="status" hidden></section>
+      <div id="mapbox">
+        <canvas id="map" width="532" height="356" aria-label="北向上，点击展开全图"></canvas>
+        <div><span id="pos"></span><button id="expand">全图 ↗</button></div>
+      </div>
+      <div id="hint">WASD 行走　拖动环视　Shift 加速　F 飞行　M 地图　H 隐藏</div>
+      <nav>
+        <button id="go">前进</button><button id="fly">飞行</button
+        ><button id="jump" class="primary">地标 ↗</button>
+      </nav>
+      <div id="height" hidden><button id="up">↑</button><button id="down">↓</button></div>
+      <article id="list" hidden>
+        <div class="row"><b>地标定位</b><button id="exit">×</button></div>
+        <div class="tabs">
+          <button id="sites" class="active">单点定位</button><button id="roads">连续踏勘</button>
+        </div>
+        <div id="places"></div>
+        <section id="follow" hidden>
+          <div id="routes"></div>
+          <p>仅起点定位。全程按地面碰撞自动行进，可随时停止接管。</p>
+          <label
+            >踏勘速度　<select id="pace">
+              <option value="3.23">步行　3.23 m/s</option>
+              <option value="12">快进　12 m/s</option>
+              <option value="42" selected>巡查　42 m/s</option>
+            </select></label
+          >
+        </section>
+        <label><input type="checkbox" checked id="review" /> 显示待核街坊、宿舍等体块</label>
+        <p>建筑体量、门址、涵洞净空及桥型待核。创世纪网吧只确认在北京路旁。紫色线路为艺术延伸。</p>
+      </article>
+      <button id="halt" hidden></button>
+      <div id="pad"><i></i></div>
+      <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · <a href="./credits.html" target="_blank" rel="noopener">ODbL / 来源与说明</a></div>
+    </div>
+    <div id="toast" hidden></div>
+    <div id="load">
+      <div>
+        <div class="stamp">花</div>
+        <h1>花园镇</h1>
+        <p>湖 北　·　孝 昌　　 /　　 空 间 踏 勘</p>
+        <div class="bar"><i></i></div>
+        <span id="progress">正在读取道路与地标…</span>
+      </div>
+    </div>
+  </body>
+</html>
