@@ -8,8 +8,8 @@
     />
     <link rel="icon" href="data:," />
     <title>花园镇 · 空间踏勘</title>
-    <script type="module" crossorigin src="./assets/town-B4x4_nik.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/town-D7k0BFpx.css">
+    <script type="module" crossorigin src="./assets/town-Dxb7PDUf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/town-BIIeupZ0.css">
   <style>#ui #credit a{pointer-events:auto;color:inherit;text-underline-offset:2px}</style>
   </head>
   <body>
@@ -38,6 +38,20 @@
       </div>
       <div id="hint">WASD 行走　拖动环视　Shift 加速　F 飞行　M 地图　H 隐藏</div>
       <nav>
+        <button id="suggest" title="标记现场，写建议（N）" aria-keyshortcuts="N">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.7" /></svg
+          >提建议
+        </button>
         <button id="go">前进</button><button id="fly">飞行</button
         ><button id="jump" class="primary">地标 ↗</button>
       </nav>
@@ -64,9 +78,50 @@
       </article>
       <button id="halt" hidden></button>
       <div id="pad"><i></i></div>
+      <div id="replayDot" class="point-ring" hidden></div>
       <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · <a href="./credits.html" target="_blank" rel="noopener">ODbL / 来源与说明</a></div>
     </div>
     <div id="toast" hidden></div>
+    <dialog id="notes" aria-label="花园镇地图建议">
+      <div class="note-head">
+        <button id="writeTab" class="selected">现场标记</button>
+        <button id="bookTab">建议单 <span id="noteCount"></span></button>
+        <button id="closeNotes" aria-label="关闭建议">×</button>
+      </div>
+      <div id="writeNote">
+        <div class="note-photo">
+          <div id="stillFrame">
+            <canvas id="still" aria-label="点击画面标记位置"></canvas
+            ><i class="point-ring" id="pin" hidden></i>
+          </div>
+          <div class="note-caption">
+            <span id="markInfo"></span><button id="unpin" hidden>清除标记</button>
+          </div>
+        </div>
+        <div class="note-form">
+          <div class="note-context"><strong id="notePlace"></strong><span id="noteEra"></span></div>
+          <label for="opinion">这里要怎么改？</label>
+          <textarea
+            id="opinion"
+            placeholder="比如，门口台阶应该再宽一点。"
+            maxlength="600"
+            rows="4"
+          ></textarea>
+          <small id="noteHelp"></small>
+          <button id="saveNote" class="primary" disabled>保存建议</button>
+        </div>
+      </div>
+      <div id="noteBook" hidden>
+        <div class="note-actions">
+          <small id="bookHelp"></small>
+          <button id="readNotes">导入</button>
+          <input id="noteFile" type="file" accept=".json,application/json" hidden />
+          <button id="exportNotes" class="primary">导出建议单</button>
+        </div>
+        <div id="noteItems"></div>
+      </div>
+      <div id="noteStatus" role="status" hidden></div>
+    </dialog>
     <div id="load">
       <div>
         <div class="stamp">花</div>
